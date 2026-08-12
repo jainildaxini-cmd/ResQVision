@@ -1,0 +1,43 @@
+# ResQVision Backend — Python Dependencies
+# ============================================================
+# Install with: pip install -r requirements.txt
+# Or with uv: uv pip install -r requirements.txt
+#
+# Pin versions for reproducibility in production.
+# ============================================================
+
+# FastAPI framework
+fastapi>=0.111.0,<1.0.0
+uvicorn[standard]>=0.29.0,<1.0.0
+
+# SQLAlchemy async ORM
+sqlalchemy[asyncio]>=2.0.30,<3.0.0
+
+# PostgreSQL async driver (required for asyncpg + SQLAlchemy)
+asyncpg>=0.29.0,<1.0.0
+
+# PostGIS geometry support for SQLAlchemy
+geoalchemy2>=0.14.0,<1.0.0
+
+# Supabase Python client (for Storage, Auth, RPC calls)
+supabase>=2.4.0,<3.0.0
+
+# Pydantic v2 (bundled with FastAPI but pinned here for clarity)
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.3.0,<3.0.0
+
+# Environment variable loading
+python-dotenv>=1.0.0,<2.0.0
+
+# HTTP client (used by Supabase SDK)
+httpx>=0.27.0,<1.0.0
+
+# Geometry processing (for WKB → GeoJSON conversion)
+shapely>=2.0.0,<3.0.0
+
+# ============================================================
+# DEVELOPMENT ONLY
+# ============================================================
+# pytest>=8.0.0
+# pytest-asyncio>=0.23.0
+# httpx>=0.27.0  # already above

@@ -1,0 +1,54 @@
+# ResQVision Supabase Configuration
+# Used by the Supabase CLI for local development.
+#
+# HOW TO USE:
+#   Install Supabase CLI: https://supabase.com/docs/guides/cli
+#   Then run: supabase init (one-time, if needed)
+#   Then run: supabase db push (pushes migrations to your Supabase project)
+#
+# IMPORTANT: This file does NOT contain any secrets.
+# Credentials go in your .env file (never committed to Git).
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+port = 54323
+api_url = "http://localhost"
+
+[inbucket]
+port = 54324
+smtp_port = 54325
+pop3_port = 54326
+
+[storage]
+file_size_limit = "50MiB"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# Storage buckets for ResQVision
+# These are created manually in Supabase Dashboard > Storage
+# OR via the Supabase CLI after connecting your project.
+# See DATABASE_README.md for bucket configuration details.
+#
+# Required buckets:
+#   satellite-data     (private — satellite image metadata files)
+#   model-artifacts    (private — ML model artifacts)
+#   generated-reports  (private — situation reports)
