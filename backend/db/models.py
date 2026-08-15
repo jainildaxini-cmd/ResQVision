@@ -170,7 +170,7 @@ class Facility(Base):
     capacity:      Mapped[Optional[int]]      = mapped_column(Integer)
     status:        Mapped[str]                = mapped_column(Text, nullable=False, server_default="operational")
     event_id:      Mapped[Optional[uuid.UUID]]= mapped_column(UUID(as_uuid=True), ForeignKey("events.id", ondelete="SET NULL"))
-    metadata:      Mapped[Optional[dict]]     = mapped_column(JSONB)
+    extra_metadata: Mapped[Optional[dict]]     = mapped_column("metadata", JSONB)
     created_at:    Mapped[datetime]           = mapped_column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
     updated_at:    Mapped[datetime]           = mapped_column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
 
@@ -213,7 +213,7 @@ class SatelliteImagery(Base):
     cloud_cover:       Mapped[Optional[float]]     = mapped_column(Numeric)
     resolution_meters: Mapped[Optional[float]]     = mapped_column(Numeric)
     processing_status: Mapped[str]                 = mapped_column(Text, nullable=False, server_default="pending")
-    metadata:          Mapped[Optional[dict]]      = mapped_column(JSONB)
+    extra_metadata:    Mapped[Optional[dict]]      = mapped_column("metadata", JSONB)
     created_at:        Mapped[datetime]            = mapped_column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
 
 
@@ -323,7 +323,7 @@ class ConnectivityStatus(Base):
     source:                 Mapped[Optional[str]]       = mapped_column(Text)
     observation_time:       Mapped[Optional[datetime]]  = mapped_column(TIMESTAMP(timezone=True))
     confidence_score:       Mapped[Optional[float]]     = mapped_column(Numeric)
-    metadata:               Mapped[Optional[dict]]      = mapped_column(JSONB)
+    extra_metadata:         Mapped[Optional[dict]]      = mapped_column("metadata", JSONB)
     created_at:             Mapped[datetime]            = mapped_column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
 
     zone: Mapped[Optional["Zone"]] = relationship(back_populates="connectivity_statuses")
@@ -389,7 +389,7 @@ class ZoneReport(Base):
     verified:           Mapped[bool]                = mapped_column(Boolean, nullable=False, server_default="false")
     verification_notes: Mapped[Optional[str]]       = mapped_column(Text)
     location:           Mapped[Optional[Any]]       = mapped_column(Geometry("POINT", srid=4326))
-    metadata:           Mapped[Optional[dict]]      = mapped_column(JSONB)
+    extra_metadata:     Mapped[Optional[dict]]      = mapped_column("metadata", JSONB)
     created_at:         Mapped[datetime]            = mapped_column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
 
 

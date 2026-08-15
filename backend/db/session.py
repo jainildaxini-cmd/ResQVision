@@ -17,12 +17,19 @@ USAGE in FastAPI:
 """
 
 import os
+from dotenv import load_dotenv
 from sqlalchemy.ext.asyncio import (
     create_async_engine,
     AsyncSession,
     async_sessionmaker,
 )
 from sqlalchemy.orm import DeclarativeBase
+
+
+# ============================================================
+# Load .env file (searches current directory and parents)
+# ============================================================
+load_dotenv()
 
 
 # ============================================================

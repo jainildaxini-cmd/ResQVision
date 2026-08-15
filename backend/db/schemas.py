@@ -12,7 +12,7 @@ IMPORTANT:
 import uuid
 from datetime import datetime
 from typing import Optional, Any
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, AliasChoices
 
 
 # ============================================================
@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, ConfigDict
 # ============================================================
 class RVBaseModel(BaseModel):
     """Base model with ORM mode enabled for SQLAlchemy compatibility."""
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
 
 # ============================================================
@@ -142,7 +142,7 @@ class FacilityResponse(RVBaseModel):
     capacity: Optional[int] = None
     status: str
     event_id: Optional[uuid.UUID] = None
-    metadata: Optional[dict] = None
+    extra_metadata: Optional[dict] = Field(None, alias="extra_metadata")
     created_at: datetime
 
 
@@ -164,7 +164,7 @@ class ZoneFacilityAccessResponse(RVBaseModel):
 # EVIDENCE SCHEMAS
 # ============================================================
 class EvidenceResponse(RVBaseModel):
-    id: uuid.UUID
+    id: uuid.UUID = Field(..., validation_alias=AliasChoices("id", "evidence_id"))
     event_id: Optional[uuid.UUID] = None
     zone_id: Optional[uuid.UUID] = None
     evidence_type: str
@@ -173,7 +173,7 @@ class EvidenceResponse(RVBaseModel):
     source_url: Optional[str] = None
     confidence_score: Optional[float] = None
     observed_at: Optional[datetime] = None
-    created_at: datetime
+    created_at: Optional[datetime] = None
 
 
 # ============================================================
@@ -310,3 +310,33 @@ class SilentHighRiskZoneResponse(RVBaseModel):
     priority_rank: Optional[int] = None
     # This field is a fixed, safe string — never implies confirmed entrapment
     risk_characterization: str = "high-risk zone with limited communication data"
+
+
+# ============================================================
+# AI ANALYSIS SCHEMAS
+# ============================================================
+class ZoneAIAnalysisResult(RVBaseModel):
+    """Individual zone risk analysis result matching the AI pipeline."""
+    zone_id: str
+    zone_uuid: uuid.UUID
+    priority_rank: int
+    hazard_score: float
+    population_exposure: int
+    population_risk: float
+    hazard_risk: float
+    ai_risk_score: float
+    ai_risk_level: str
+    ai_silent_high_risk: bool
+    ai_reasons: str
+    ai_reasons_list: list[str]
+    existing_vulnerability_score: Optional[float] = None
+
+
+class EventAIAnalysisResponse(RVBaseModel):
+    """Response returned when AI analysis is triggered on an event."""
+    event_id: uuid.UUID
+    model_version: str = "ResQVision-FloodVulnerability-v0.1-sih-demo"
+    framework: str = "python-rules"
+    zones_analyzed: int
+    results: list[ZoneAIAnalysisResult]
+    generated_at: datetime

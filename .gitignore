@@ -11,6 +11,8 @@
 *.key
 *_secret*
 *_credentials*
+find_region.py
+test_connection.py
 
 # ============================================================
 # Python
